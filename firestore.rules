@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && request.auth.token.email in ['admin@gopandacars.in'];
+    }
+    match /cars/{carId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /bookings/{bookingId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if isAdmin() ||
+        (signedIn() && resource.data.uid == request.auth.uid);
+    }
+    match /users/{uid} {
+      allow read, write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+  }
+}
