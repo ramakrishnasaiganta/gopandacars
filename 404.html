@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Kanipinchaledu | Go Panda Cars</title>
+<meta http-equiv="refresh" content="6; url=/">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; background:#0b1220; color:#e6ecf5;
+         min-height:100vh; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; }
+  .card { max-width:520px; }
+  .brand { font-size:20px; letter-spacing:2px; color:#ffb020; font-weight:bold; text-transform:uppercase; }
+  h1 { font-size:110px; line-height:1; color:#ffb020; margin:16px 0 8px; }
+  h2 { font-size:26px; margin-bottom:12px; }
+  p { font-size:17px; opacity:.85; margin-bottom:28px; line-height:1.5; }
+  a.btn { display:inline-block; background:#ffb020; color:#0b1220; text-decoration:none;
+          padding:14px 34px; border-radius:999px; font-size:18px; font-weight:bold; }
+  a.btn:hover { opacity:.88; }
+  .small { margin-top:22px; font-size:14px; opacity:.6; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">Go Panda Cars</div>
+    <h1>404</h1>
+    <h2>Page Kanipinchaledu 😔</h2>
+    <p>🚗 Mee car booking home page nunchi start cheyandi.<br>Meru vethukuthunna page ikkada ledu. Home page ki vellandi.</p>
+    <a class="btn" id="homeBtn" href="/">🏠 Home ki Vellu</a>
+    <div class="small"><span id="count">6</span> seconds lo home page ki auto ga veltharu…</div>
+  </div>
+<script>
+  // On github.io project sites the home is the first path segment; on custom domains it is "/".
+  var home = "/";
+  if (location.hostname.endsWith("github.io")) {
+    var seg = location.pathname.split("/").filter(Boolean)[0];
+    if (seg) home = "/" + seg + "/";
+  }
+  document.getElementById("homeBtn").href = home;
+  var n = 6;
+  var t = setInterval(function(){
+    n--; document.getElementById("count").textContent = n;
+    if (n <= 0) { clearInterval(t); location.replace(home); }
+  }, 1000);
+</script>
+</body>
+</html>
